@@ -1,7 +1,6 @@
 #include <stdio.h>
-#include<string.h>
+#include <string.h>
 #include "contact.h"
-
 
 void validate_name(AddressBook addressBook[], char temp_name[])
 {
@@ -25,7 +24,7 @@ void validate_name(AddressBook addressBook[], char temp_name[])
                 correct = 0;
                 printf("Enter the Temporary name: ");
                 scanf(" %[^\n]", temp_name);
-                validate_name(addressBook,temp_name);
+                validate_name(addressBook, temp_name);
             }
         }
     }
@@ -35,10 +34,10 @@ void validate_name(AddressBook addressBook[], char temp_name[])
         correct = 0;
         printf("Enter the Temporary name: ");
         scanf(" %[^\n]", temp_name);
-        validate_name(addressBook,temp_name);
+        validate_name(addressBook, temp_name);
     }
 
-     while (1)
+    while (1)
     {
         for (i = 0; i < addressBook->contactCount; i++)
         {
@@ -47,7 +46,7 @@ void validate_name(AddressBook addressBook[], char temp_name[])
                 printf("Name already exists!\n");
                 printf("Enter the Temporary name: ");
                 scanf(" %[^\n]", temp_name);
-                validate_name(addressBook,temp_name);
+                validate_name(addressBook, temp_name);
                 break;
             }
         }
@@ -57,7 +56,7 @@ void validate_name(AddressBook addressBook[], char temp_name[])
     }
 }
 
-void validate_phone(AddressBook addressBook[],char temp_phone[])
+void validate_phone(AddressBook addressBook[], char temp_phone[])
 {
 
     int i, j, count = 0;
@@ -65,8 +64,8 @@ void validate_phone(AddressBook addressBook[],char temp_phone[])
     {
         count++;
     }
-    
-     while (1)
+
+    while (1)
     {
         for (i = 0; i < addressBook->contactCount; i++)
         {
@@ -75,7 +74,7 @@ void validate_phone(AddressBook addressBook[],char temp_phone[])
                 printf("phone already exists!\n");
                 printf("Enter the Temporary phone: ");
                 scanf(" %s", temp_phone);
-                validate_phone(addressBook,temp_phone);
+                validate_phone(addressBook, temp_phone);
                 break;
             }
         }
@@ -97,20 +96,17 @@ void validate_phone(AddressBook addressBook[],char temp_phone[])
                 printf("Phone number not in correct format\n");
                 printf("Enter the Temporary number: ");
                 scanf(" %s", temp_phone);
-                validate_phone(addressBook,temp_phone);
+                validate_phone(addressBook, temp_phone);
             }
         }
-        
     }
     else
     {
         printf("Phone number not in correct format\n");
         printf("Enter the Temporary number: ");
         scanf(" %s", temp_phone);
-        validate_phone(addressBook,temp_phone);
+        validate_phone(addressBook, temp_phone);
     }
-
-
 }
 
 void validate_email(AddressBook addressBook[], char temp_email[])
@@ -132,7 +128,7 @@ void validate_email(AddressBook addressBook[], char temp_email[])
                 printf("Email already exists!\n");
                 printf("Enter the Temporary email: ");
                 scanf(" %s", temp_email);
-                validate_email(addressBook,temp_email);
+                validate_email(addressBook, temp_email);
                 break;
             }
         }
@@ -174,7 +170,7 @@ void com(AddressBook addressBook[], char temp_email[])
         at(addressBook, temp_email, count);
 }
 
-    void at(AddressBook addressBook[], char temp_email[], int length)
+void at(AddressBook addressBook[], char temp_email[], int length)
 {
     int i, j = 0, last = length - 10;
     char att[200] = "@gmail.com";
@@ -228,5 +224,4 @@ void format(AddressBook addressBook[], char temp_email[], int length)
             validate_email(addressBook, temp_email);
         }
     }
-
 }
