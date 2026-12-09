@@ -33,7 +33,7 @@ void at(AddressBook[],char[], int);
 void format(AddressBook[],char[], int);
 
 
-
+void search(AddressBook [],char []);
 void edit(AddressBook[],char[]);
 
 #endif

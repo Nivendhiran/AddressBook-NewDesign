@@ -1,5 +1,5 @@
 {
     "omnify.alien": "stinkfly",
     "omnify.enabled": false,
-    "C_Cpp.errorSquiggles": "enabled"
+    "C_Cpp.errorSquiggles": "disabled"
 }

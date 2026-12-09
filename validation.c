@@ -220,9 +220,17 @@ void format(AddressBook addressBook[], char temp_email[], int length)
         {
             printf("Invalid temp_email....\n");
             printf("Enter the Temporary temp_email:");
-            scanf(" %s", temp_email);
+            scanf("%s", temp_email);
             validate_email(addressBook, temp_email);
         }
+    }
+    if (strlen(temp_email) <= 10)
+    {
+        printf("Gmail Length is too low!!\n");
+
+        printf("Enter the Temporary temp_email:");
+        scanf("%s", temp_email);
+        validate_email(addressBook, temp_email);
     }
 }
 //

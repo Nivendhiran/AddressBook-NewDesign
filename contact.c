@@ -8,19 +8,96 @@
 void listContacts(AddressBook *addressBook, int sortCriteria)
 {
     // Sort contacts based on the chosen criteria
-    int i;
-    printf("Name        Phone           Email\n");
-    printf("==========================================\n");
-    for (i = 0; i < addressBook->contactCount; i++)
-        printf("%s  %s  %s\n", addressBook->contacts[i].name, addressBook->contacts[i].phone, addressBook->contacts[i].email);
+    if (addressBook->contactCount > 0)
+    {
+        int i, j;
+        if (sortCriteria == 1)
+        {
+            for (i = 0; i < addressBook->contactCount - 1; i++)
+            {
+                for (j = 0; j < addressBook->contactCount - i - 1; j++)
+                {
+                    if (addressBook->contacts[j].name[0] > addressBook->contacts[j + 1].name[0])
+                    {
+                        Contact temp = addressBook->contacts[j];
+                        addressBook->contacts[j] = addressBook->contacts[j + 1];
+                        addressBook->contacts[j + 1] = temp;
+                    }
+                }
+            }
+        }
+        else if (sortCriteria == 2)
+        {
+            for (i = 0; i < addressBook->contactCount - 1; i++)
+            {
+                for (j = 0; j < addressBook->contactCount - i - 1; j++)
+                {
+                    if (addressBook->contacts[j].phone[0] > addressBook->contacts[j + 1].phone[0])
+                    {
+                        Contact temp = addressBook->contacts[j];
+                        addressBook->contacts[j] = addressBook->contacts[j + 1];
+                        addressBook->contacts[j + 1] = temp;
+                    }
+                }
+            }
+        }
+        else if (sortCriteria == 3)
+        {
+            for (i = 0; i < addressBook->contactCount - 1; i++)
+            {
+                for (j = 0; j < addressBook->contactCount - i - 1; j++)
+                {
+                    if (addressBook->contacts[j].email[0] > addressBook->contacts[j + 1].email[0])
+                    {
+                        Contact temp = addressBook->contacts[j];
+                        addressBook->contacts[j] = addressBook->contacts[j + 1];
+                        addressBook->contacts[j + 1] = temp;
+                    }
+                }
+            }
+        }
+        else
+        {
+            printf("Enter input correctly: ");
+            return;
+        }
 
-    printf("Total Contacts:%d\n", addressBook->contactCount);
+        printf("\n+----+------------------+---------------+------------------------+\n");
+        printf("| #  | Name             | Phone         | Email                  |\n");
+        printf("+----+------------------+---------------+------------------------+\n");
+
+        for (int i = 0; i < addressBook->contactCount; i++)
+        {
+            printf("| %-2d | %-16s | %-13s | %-22s |\n",
+                   i + 1,
+                   addressBook->contacts[i].name,
+                   addressBook->contacts[i].phone,
+                   addressBook->contacts[i].email);
+        }
+
+        printf("+----+------------------+---------------+------------------------+\n");
+
+        printf("Total contacts: %d / %d\n",
+               addressBook->contactCount, MAX_CONTACTS);
+    }
+    else
+        printf("contact count is 0!!\n");
+
+    // printf("========================================================\n");
+    // printf("%-22s %-20s %-30s\n", "Name", "Phone", "Email");
+    // printf("========================================================\n");
+    // for (i = 0; i < addressBook->contactCount; i++)
+    //     printf("%-20s %-15s %-30s\n", addressBook->contacts[i].name, addressBook->contacts[i].phone, addressBook->contacts[i].email);
+
+    // printf("========================================================\n");
+    // printf("Total Contacts:%d\n", addressBook->contactCount);
 }
 
 void initialize(AddressBook *addressBook)
 {
     addressBook->contactCount = 0;
     populateAddressBook(addressBook);
+    loadContactsFromFile(addressBook);
 
     // Load contacts from file during initialization (After files)
     // loadContactsFromFile(addressBook);
@@ -79,6 +156,7 @@ void createContact(AddressBook *addressBook)
 
     // Increment contact count
     addressBook->contactCount++;
+    saveContactsToFile(addressBook);
 
     // STOP
 }
@@ -88,77 +166,32 @@ void searchContact(AddressBook *addressBook)
     printf("================SEARCH CONTACT====================\n");
 
     /* Define the logic for search */
-
-    int i, found = 0;
-    char search[20], detail[20];
-    printf("how you search name or phone or Email: ");
-    scanf("%s", search);
-
-    if (search[0] == 'n' || search[0] == 'N')
+    if (addressBook->contactCount > 0)
     {
-        printf("Enter the name:");
-        scanf(" %[^\n]", detail);
-        for (i = 0; i <= addressBook->contactCount; i++)
-        {
-            if (strncmp(addressBook->contacts[i].name, detail, strlen(detail)) == 0)
-            {
-                found = 1;
-                printf("%s %s %s\n", addressBook->contacts[i].name, addressBook->contacts[i].phone, addressBook->contacts[i].email);
-            }
-        }
-        if (found == 0)
-            printf("Contact Not found");
+        int i, found = 0;
+        char find[20], detail[20];
+        printf("how you search name or phone or Email: ");
+        scanf("%s", find);
+        search(addressBook, find);
     }
-
-    else if (search[0] == 'p' || search[0] == 'P')
-    {
-        printf("Enter the number:");
-        scanf(" %s", detail);
-        for (i = 0; i <= addressBook->contactCount; i++)
-        {
-            if (strncmp(addressBook->contacts[i].phone, detail, strlen(detail)) == 0)
-            {
-                found = 1;
-                printf("%s %s %s\n", addressBook->contacts[i].name, addressBook->contacts[i].phone, addressBook->contacts[i].email);
-            }
-        }
-        if (found == 0)
-            printf("Contact Not found");
-    }
-
-    else if (search[0] == 'e' || search[0] == 'E')
-    {
-        printf("Enter the Email:");
-        scanf(" %s", detail);
-        for (i = 0; i <= addressBook->contactCount; i++)
-        {
-            if (strncmp(addressBook->contacts[i].email, detail, strlen(detail)) == 0)
-            {
-                found = 1;
-                printf("%s %s %s\n", addressBook->contacts[i].name, addressBook->contacts[i].phone, addressBook->contacts[i].email);
-            }
-        }
-        if (found == 0)
-            printf("Contact Not found");
-    }
-
     else
-    {
-        printf("Give correct index to search!\n");
-        searchContact(addressBook);
-    }
+        printf("contact count is 0!!\n");
 }
 
 void editContact(AddressBook *addressBook)
 {
     /* Define the logic for Editcontact */
     printf("================EDIT CONTACT====================\n");
-    int i, found = 0, input;
-    char search[20], name[20], number[11], email[30];
-    printf("Please enter the name to edit: ");
-    scanf(" %[^\n]", search);
-    edit(addressBook,search);
-
+    if (addressBook->contactCount > 0)
+    {
+        int i, found = 0, input;
+        char search[20], name[20], number[11], email[30];
+        printf("Please enter the name to edit: ");
+        scanf(" %[^\n]", search);
+        edit(addressBook, search);
+    }
+    else
+        printf("contact count is 0!!\n");
 }
 
 void deleteContact(AddressBook *addressBook)
@@ -166,38 +199,65 @@ void deleteContact(AddressBook *addressBook)
     /* Define the logic for deletecontact */
     printf("================DELETE CONTACT====================\n");
 
-    int i, j, found = 0;
-    char search[20], name[20], number[11], email[30], confrim;
-    printf("Please enter the name to delete: ");
-    scanf(" %[^\n]", search);
-
-    for (i = 0; i <= addressBook->contactCount; i++)
+    if (addressBook->contactCount > 0)
     {
-        if (strcmp(addressBook->contacts[i].name, search) == 0)
+        int i, j, found = 0;
+        char search[20], name[20], number[11], email[30], confrim;
+        printf("Please enter the name to delete: ");
+        scanf(" %[^\n]", search);
+
+        for (i = 0; i <= addressBook->contactCount; i++)
         {
-            printf("Please Enter [Y] to delete: ");
-            scanf(" %c", &confrim);
-            if (confrim == 'Y' || confrim == 'y')
+            if (strcmp(addressBook->contacts[i].name, search) == 0)
             {
-                for (j = i; j < addressBook->contactCount - 1; j++)
+                printf("Please Enter [Y] to delete: ");
+                scanf(" %c", &confrim);
+                if (confrim == 'Y' || confrim == 'y')
                 {
-                    addressBook->contacts[j] = addressBook->contacts[j + 1];
+                    for (j = i; j < addressBook->contactCount - 1; j++)
+                    {
+                        addressBook->contacts[j] = addressBook->contacts[j + 1];
+                    }
+                    addressBook->contactCount--;
+                    found = 1;
+                    break;
                 }
-                addressBook->contactCount--;
-                found = 1;
-                break;
+                else
+                    break;
             }
-            else
-                break;
+        }
+        if (found == 0)
+            printf("Contact Not Found!!\n");
+        else
+        {
+
+            FILE *fp;
+
+            if ((fp = fopen("contacts.txt", "w")) == NULL)
+            {
+                printf("File opening failed\n");
+                return;
+            }
+
+            for (int j = 0; j < addressBook->contactCount; j++)
+            {
+                fprintf(fp, "%s %s %s\n",
+                        addressBook->contacts[j].name,
+                        addressBook->contacts[j].phone,
+                        addressBook->contacts[j].email);
+            }
+
+            fclose(fp);
+
+            printf("%-22s %-20s %-30s\n", "Name", "Phone", "Email");
+            printf("========================================================\n");
+            for (i = 0; i < addressBook->contactCount; i++)
+                printf("%-20s %-15s %-30s\n", addressBook->contacts[i].name, addressBook->contacts[i].phone, addressBook->contacts[i].email);
+
+            printf("========================================================\n");
+            printf("Total Contacts:%d\n", addressBook->contactCount);
         }
     }
-    if (found == 0)
-        printf("Contact Not Found!!\n");
     else
-    {
-        for (i = 0; i < addressBook->contactCount; i++)
-            printf("%s  %s  %s\n", addressBook->contacts[i].name, addressBook->contacts[i].phone, addressBook->contacts[i].email);
-
-        printf("Total Contacts:%d\n", addressBook->contactCount);
-    }
+        printf("contact count is 0!!\n");
 }

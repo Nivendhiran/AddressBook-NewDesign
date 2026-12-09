@@ -12,7 +12,7 @@
 
 int main()
 {
-    printf("================ADDRESS BOOK====================");
+    printf("================ADDRESS BOOK====================\n");
     int choice;
      int dash, space;
     AddressBook addressBook;
@@ -62,7 +62,7 @@ int main()
                     printf(".");
                 for (space = 0; space <= 100 - i; space++)
                     printf(" ");
-                printf("%d%%\r", i);
+                printf("\r");
                 fflush(stdout);
                 sleep(1);
             }
