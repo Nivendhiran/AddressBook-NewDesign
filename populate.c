@@ -20,6 +20,7 @@ void populateAddressBook(AddressBook *addressBook)
         strcpy(addressBook->contacts[addressBook->contactCount].email, email);
         addressBook->contactCount++;
     }
+
     //saveContactsToFile(addressBook);
     fclose(fp);
 }

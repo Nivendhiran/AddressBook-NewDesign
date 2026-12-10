@@ -1,13 +1,15 @@
 #include <stdio.h>
 #include <string.h>
+#include <ctype.h>
 #include "contact.h"
 void edit(AddressBook addressBook[], char search[])
 {
     int i, found = 0, input;
     char name[20], number[11], email[30];
+    search[0] = toupper(search[0]);
     for (i = 0; i < addressBook->contactCount; i++)
     {
-        if (strcmp(addressBook->contacts[i].name, search) == 0)
+        if (strncmp(addressBook->contacts[i].name, search, strlen(search)) == 0)
         {
             printf("%s %s %s\n", addressBook->contacts[i].name, addressBook->contacts[i].phone, addressBook->contacts[i].email);
             found = 1;
@@ -21,6 +23,7 @@ void edit(AddressBook addressBook[], char search[])
             {
                 printf("Enter the Name: ");
                 scanf(" %[^\n]", name);
+                name[0] = toupper(name[0]);
                 validate_name(addressBook, name);
                 strcpy(addressBook->contacts[i].name, name);
             }
@@ -40,24 +43,22 @@ void edit(AddressBook addressBook[], char search[])
             }
             else if (input == 4)
             {
-                
+
                 printf("Enter the Name: ");
                 scanf(" %[^\n]", name);
                 validate_name(addressBook, name);
                 strcpy(addressBook->contacts[i].name, name);
 
-                 printf("Enter the Number: ");
+                printf("Enter the Number: ");
                 scanf(" %s", number);
                 validate_phone(addressBook, number);
                 strcpy(addressBook->contacts[i].phone, number);
-     
 
                 printf("Enter the Email: ");
                 scanf(" %s", email);
                 validate_email(addressBook, email);
                 strcpy(addressBook->contacts[i].email, email);
             }
-            
 
             printf("%s %s %s", addressBook->contacts[i].name, addressBook->contacts[i].phone, addressBook->contacts[i].email);
             break;
@@ -66,24 +67,5 @@ void edit(AddressBook addressBook[], char search[])
     if (found == 0)
         printf("Contact Not found");
     else
-    {
-        FILE *fp;
-
-        if ((fp = fopen("contacts.txt", "w"))
-         == NULL)
-            {
-                printf("File opening failed\n");
-                return;
-            }
-
-        for (int j = 0; j < addressBook->contactCount; j++)
-        {
-            fprintf(fp, "%s %s %s\n",
-                    addressBook->contacts[j].name,
-                    addressBook->contacts[j].phone,
-                    addressBook->contacts[j].email);
-        }
-
-        fclose(fp);
-    }
+        saveContactsToFile(addressBook);
 }

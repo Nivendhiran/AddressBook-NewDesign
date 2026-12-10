@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <ctype.h>
 #include <string.h>
 #include "contact.h"
 #include "file.h"
@@ -73,9 +74,9 @@ void listContacts(AddressBook *addressBook, int sortCriteria)
                    addressBook->contacts[i].name,
                    addressBook->contacts[i].phone,
                    addressBook->contacts[i].email);
+            printf("+----+------------------+---------------+------------------------+\n");
         }
-
-        printf("+----+------------------+---------------+------------------------+\n");
+        // saveContactsToFile(addressBook);
 
         printf("Total contacts: %d / %d\n",
                addressBook->contactCount, MAX_CONTACTS);
@@ -96,7 +97,7 @@ void listContacts(AddressBook *addressBook, int sortCriteria)
 void initialize(AddressBook *addressBook)
 {
     addressBook->contactCount = 0;
-    populateAddressBook(addressBook);
+    //populateAddressBook(addressBook);
     loadContactsFromFile(addressBook);
 
     // Load contacts from file during initialization (After files)
@@ -144,6 +145,7 @@ void createContact(AddressBook *addressBook)
 
     // Validate the email ID
     validate_email(addressBook, temp_email);
+    temp_name[0] = toupper(temp_name[0]);
 
     // Add the validated name, phone number and email ID
     // to the current contact in the address book
@@ -156,6 +158,8 @@ void createContact(AddressBook *addressBook)
 
     // Increment contact count
     addressBook->contactCount++;
+    order(addressBook);
+
     saveContactsToFile(addressBook);
 
     // STOP
@@ -168,10 +172,12 @@ void searchContact(AddressBook *addressBook)
     /* Define the logic for search */
     if (addressBook->contactCount > 0)
     {
-        int i, found = 0;
-        char find[20], detail[20];
-        printf("how you search name or phone or Email: ");
-        scanf("%s", find);
+        int i, find;
+        printf("Which one you want to search:\n");
+        printf("1.By Name:\n");
+        printf("2.By Phone_Number:\n");
+        printf("3.By Email:\n");
+        scanf("%d",&find);
         search(addressBook, find);
     }
     else
@@ -205,6 +211,7 @@ void deleteContact(AddressBook *addressBook)
         char search[20], name[20], number[11], email[30], confrim;
         printf("Please enter the name to delete: ");
         scanf(" %[^\n]", search);
+         search[0]=toupper(search[0]);
 
         for (i = 0; i <= addressBook->contactCount; i++)
         {
@@ -230,24 +237,7 @@ void deleteContact(AddressBook *addressBook)
             printf("Contact Not Found!!\n");
         else
         {
-
-            FILE *fp;
-
-            if ((fp = fopen("contacts.txt", "w")) == NULL)
-            {
-                printf("File opening failed\n");
-                return;
-            }
-
-            for (int j = 0; j < addressBook->contactCount; j++)
-            {
-                fprintf(fp, "%s %s %s\n",
-                        addressBook->contacts[j].name,
-                        addressBook->contacts[j].phone,
-                        addressBook->contacts[j].email);
-            }
-
-            fclose(fp);
+            saveContactsToFile(addressBook);
 
             printf("%-22s %-20s %-30s\n", "Name", "Phone", "Email");
             printf("========================================================\n");

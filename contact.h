@@ -22,7 +22,8 @@ void editContact(AddressBook *addressBook);
 void deleteContact(AddressBook *addressBook);
 void listContacts(AddressBook *addressBook, int sortCriteria);
 void initialize(AddressBook *addressBook);
-void saveContactsToFile(AddressBook *AddressBook);
+void saveContactsToFile(AddressBook *addressBook);
+void order(AddressBook *addressBook);
 
 void validate_name(AddressBook[],char[]);
 void  validate_phone(AddressBook[],char[]);
@@ -33,7 +34,7 @@ void at(AddressBook[],char[], int);
 void format(AddressBook[],char[], int);
 
 
-void search(AddressBook [],char []);
+void search(AddressBook [],int);
 void edit(AddressBook[],char[]);
 
 #endif

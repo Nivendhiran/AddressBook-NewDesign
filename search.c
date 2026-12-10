@@ -3,13 +3,13 @@
 #include <string.h>
 #include <ctype.h>
 #include "contact.h"
-void search(AddressBook addressBook[], char search[])
+void search(AddressBook addressBook[], int search)
 {
     if (addressBook->contactCount > 0)
     {
         int i, found = 0;
         char detail[20];
-        if (search[0] == 'n' || search[0] == 'N')
+        if (search== 1)
         {
             printf("Enter the name:");
             scanf(" %[^\n]", detail);
@@ -26,7 +26,7 @@ void search(AddressBook addressBook[], char search[])
                 printf("Contact Not found");
         }
 
-        else if (search[0] == 'p' || search[0] == 'P')
+        else if (search==2)
         {
             printf("Enter the number:");
             scanf(" %s", detail);
@@ -42,7 +42,7 @@ void search(AddressBook addressBook[], char search[])
                 printf("Contact Not found");
         }
 
-        else if (search[0] == 'e' || search[0] == 'E')
+        else if (search== 3)
         {
             printf("Enter the Email:");
             scanf(" %s", detail);

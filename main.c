@@ -5,16 +5,14 @@
 */
 
 #include <stdio.h>
-#include<unistd.h>
+#include <unistd.h>
 #include "contact.h"
-
-
 
 int main()
 {
     printf("================ADDRESS BOOK====================\n");
     int choice;
-     int dash, space;
+    int dash, space;
     AddressBook addressBook;
     initialize(&addressBook); // Initialize the address book
 
@@ -27,9 +25,36 @@ int main()
         printf("4. Delete contact\n");
         printf("5. List all contacts\n");
         printf("6. Exit\n");
-        printf("Enter your choice: ");
-        scanf("%d", &choice);
+        do
+        {
+            printf("Enter your choice: ");
+            if (scanf("%d", &choice) != 1)
+            {
+                printf("Invalid input! Enter a number.\n");
+                printf("\nAddress Book Menu:\n");
+                printf("1. Create contact\n");
+                printf("2. Search contact\n");
+                printf("3. Edit contact\n");
+                printf("4. Delete contact\n");
+                printf("5. List all contacts\n");
+                printf("6. Exit\n");
+                while (getchar() != '\n')
+                    ;
+                choice = 0;
+            }
+            else if (choice < 1 || choice > 6)
+            {
+                printf("Invalid choice! Try again.\n");
+                printf("\nAddress Book Menu:\n");
+                printf("1. Create contact\n");
+                printf("2. Search contact\n");
+                printf("3. Edit contact\n");
+                printf("4. Delete contact\n");
+                printf("5. List all contacts\n");
+                printf("6. Exit\n");
+            }
 
+        } while (choice < 1 || choice > 6);
         switch (choice)
         {
         case 1:
@@ -55,7 +80,7 @@ int main()
             listContacts(&addressBook, sortChoice);
             break;
         case 6:
-            for (int i = 0; i <=10; i++)
+            for (int i = 0; i <= 10; i++)
             {
                 printf("Saving and Exiting");
                 for (dash = 0; dash <= i; dash++)
@@ -69,9 +94,8 @@ int main()
             printf("\n");
             // saveContactsToFile(&addressBook);
             break;
-        default:
-            printf("Invalid choice. Please try again.\n");
         }
+
     } while (choice != 6);
 
     return 0;
