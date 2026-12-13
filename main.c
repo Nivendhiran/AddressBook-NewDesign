@@ -38,8 +38,7 @@ int main()
                 printf("4. Delete contact\n");
                 printf("5. List all contacts\n");
                 printf("6. Exit\n");
-                while (getchar() != '\n')
-                    ;
+                while (getchar() != '\n');
                 choice = 0;
             }
             else if (choice < 1 || choice > 6)
@@ -100,3 +99,6 @@ int main()
 
     return 0;
 }
+
+
+

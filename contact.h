@@ -34,8 +34,9 @@ void at(AddressBook[],char[], int);
 void format(AddressBook[],char[], int);
 
 
-void search(AddressBook [],int);
-void edit(AddressBook[],char[]);
+void search(AddressBook []);
+void edit(AddressBook[]);
+void delete(AddressBook[]);
 
 #endif
 

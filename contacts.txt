@@ -1,4 +1,3 @@
-Anitha               6380398690      nivaanitha340@gmail.com       
-Niva                 9442186177      ddd@gmail.com                 
-Sunil                9638527412      sunil@gmail.com               
-adhurath             7410852630      aa@gmail.com                  
+Niva,963152478,arun@gmail.com
+Anitha,6380398690,kannan@gmail.com
+Kannan,9944218618,nivaanitha340@gmail.com
