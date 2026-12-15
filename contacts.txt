@@ -1,4 +1,3 @@
-Anitha,6380398690,anitha01@gmail.com
 Arun,8765432109,arun03@gmail.com
 Ajith,7654123419,ajith29@gmail.com
 Aishwarya,8765123430,aishwarya40@gmail.com
@@ -11,7 +10,6 @@ Abdul,6543123476,abdul86@gmail.com
 Aarthi,7654123479,aarthi89@gmail.com
 Bala,7654123411,bala21@gmail.com
 Bharath,7654123435,bharath45@gmail.com
-Bhavani,7654123459,bhavani69@gmail.com
 Charles,6543123488,charles98@gmail.com
 Divya,9123456780,divya07@gmail.com
 Deepa,6789012345,deepa10@gmail.com
@@ -86,8 +84,4 @@ Sakthi,8765123486,sakthi96@gmail.com
 Vignesh,7894561230,vignesh09@gmail.com
 Vijay,7654123415,vijay25@gmail.com
 Vasanth,9876123429,vasanth39@gmail.com
-Vimal,9876123453,vimal63@gmail.com
 Vasanthi,9876123465,vasanthi75@gmail.com
-Vinoth,6543123480,vinoth90@gmail.com
-Yogesh,6543123456,yogesh66@gmail.com
-Yamini,9876123485,yamini95@gmail.com
