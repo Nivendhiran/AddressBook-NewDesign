@@ -46,8 +46,9 @@ void loadContactsFromFile(AddressBook *addressBook)
             strcpy(addressBook->contacts[addressBook->contactCount].name, name);
             strcpy(addressBook->contacts[addressBook->contactCount].phone, phone);
             strcpy(addressBook->contacts[addressBook->contactCount].email, email);
+            printf(" %-4d %-10s %-15s %5s\n",addressBook->contactCount+1,name, phone, email);
             addressBook->contactCount++;
-            printf("%-15s %-15s %5s\n", name, phone, email);
+            
         }
         else
         {

@@ -6,6 +6,7 @@
 
 #include <stdio.h>
 #include <unistd.h>
+#include <ctype.h>
 #include "contact.h"
 
 int main()
@@ -28,7 +29,7 @@ int main()
         do
         {
             printf("Enter your choice: ");
-            if (scanf("%d", &choice) != 1)
+            if (scanf(" %d", &choice) != 1)
             {
                 printf("Invalid input! Enter a number.\n");
                 printf("\nAddress Book Menu:\n");
@@ -38,7 +39,8 @@ int main()
                 printf("4. Delete contact\n");
                 printf("5. List all contacts\n");
                 printf("6. Exit\n");
-                while (getchar() != '\n');
+                while (getchar() != '\n')
+                    ;
                 choice = 0;
             }
             else if (choice < 1 || choice > 6)
@@ -73,32 +75,61 @@ int main()
             printf("1. Sort by name\n");
             printf("2. Sort by phone\n");
             printf("3. Sort by email\n");
+            printf("4.Back to Main Menu:\n");
             printf("Enter your choice: ");
             int sortChoice;
-            scanf("%d", &sortChoice);
-            listContacts(&addressBook, sortChoice);
-            break;
-        case 6:
-            for (int i = 0; i <= 10; i++)
+            do
             {
-                printf("Saving and Exiting");
-                for (dash = 0; dash <= i; dash++)
-                    printf(".");
-                for (space = 0; space <= 100 - i; space++)
-                    printf(" ");
-                printf("\r");
-                fflush(stdout);
-                sleep(1);
+                if ((scanf("%d", &sortChoice) != 1))
+                {
+                    printf("Invalid choice! Enter Numbers Only!!\n");
+                    printf("Select sort criteria:\n");
+                    printf("1. Sort by name\n");
+                    printf("2. Sort by phone\n");
+                    printf("3. Sort by email\n");
+                    printf("4.Back to Main Menu:\n");
+                    printf("Enter your choice: ");
+                    while (getchar() != '\n')
+                        ;
+                }
+                else if (sortChoice < 1 || sortChoice > 4)
+                {
+                    printf("Invalid choice! Try again.\n");
+                    printf("Select sort criteria:\n");
+                    printf("1. Sort by name\n");
+                    printf("2. Sort by phone\n");
+                    printf("3. Sort by email\n");
+                    printf("4.Back to Main Menu:\n");
+                    printf("Enter your choice: ");
+
+                }
+            }while (sortChoice < 1|| sortChoice >4);
+            
+            
+
+                    listContacts(&addressBook, sortChoice);
+                break;
+            case 6:
+                for (int i = 0; i <= 10; i++)
+                {
+                    printf("Saving and Exiting");
+                    for (dash = 0; dash <= i; dash++)
+                        printf(".");
+                    for (space = 0; space <= 100 - i; space++)
+                        printf(" ");
+                    printf("\r");
+                    fflush(stdout);
+                    sleep(1);
+                }
+                printf("\n");
+                saveAndExit(&addressBook); // Save contacts to file
+
+                // saveContactsToFile(&addressBook);
+                break;
             }
-            printf("\n");
-            // saveContactsToFile(&addressBook);
-            break;
         }
+        while (choice != 6)
+            ;
 
-    } while (choice != 6);
-
-    return 0;
-}
-
-
-
+        return 0;
+    }

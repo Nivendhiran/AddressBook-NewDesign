@@ -23,6 +23,7 @@ void deleteContact(AddressBook *addressBook);
 void listContacts(AddressBook *addressBook, int sortCriteria);
 void initialize(AddressBook *addressBook);
 void saveContactsToFile(AddressBook *addressBook);
+void saveAndExit(AddressBook *addressBook);
 void order(AddressBook *addressBook);
 
 void validate_name(AddressBook[],char[]);

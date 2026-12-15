@@ -57,11 +57,6 @@ void listContacts(AddressBook *addressBook, int sortCriteria)
                 }
             }
         }
-        else
-        {
-            printf("Enter input correctly: ");
-            return;
-        }
 
         printf("+----+------------------+---------------+--------------------------+\n");
         printf("| %-2s | %-16s | %-13s | %-24s |\n",
@@ -70,14 +65,14 @@ void listContacts(AddressBook *addressBook, int sortCriteria)
 
         for (int i = 0; i < addressBook->contactCount; i++)
         {
-            printf("| %-2d | %-16s | %-13s | %s\n",
+            printf("| %-2d | %-16s | %-13s | %-15s\n",
                    i + 1,
                    addressBook->contacts[i].name,
                    addressBook->contacts[i].phone,
                    addressBook->contacts[i].email);
+            printf("+----+------------------+---------------+--------------------------+\n");
         }
 
-        printf("+----+------------------+---------------+--------------------------+\n");
         saveContactsToFile(addressBook);
 
         printf("Total contacts: %d / %d\n",
@@ -108,8 +103,8 @@ void initialize(AddressBook *addressBook)
 
 void saveAndExit(AddressBook *addressBook)
 {
-    saveContactsToFile(addressBook); // Save contacts to file
-    exit(EXIT_SUCCESS);              // Exit the program
+    saveContactsToFile(addressBook);
+    exit(EXIT_SUCCESS); // Exit the program
 }
 
 void createContact(AddressBook *addressBook)
@@ -120,7 +115,7 @@ void createContact(AddressBook *addressBook)
     // Check whether maximum contact limit is reached
     if (addressBook->contactCount >= 100)
     {
-        printf("Contact limit reached:");
+        printf("CONTACT COUNT REACHED!!!:");
         return;
     }
 
@@ -163,8 +158,6 @@ void createContact(AddressBook *addressBook)
     // Increment contact count
     addressBook->contactCount++;
     order(addressBook);
-
-    saveContactsToFile(addressBook);
 
     // STOP
 }

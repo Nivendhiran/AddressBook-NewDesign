@@ -22,7 +22,7 @@ void validate_name(AddressBook addressBook[], char temp_name[])
             {
                 printf("Name not in correct format\n");
                 correct = 0;
-                printf("Enter the Temporary name: ");
+                printf("Enter the Name: ");
                 scanf(" %[^\n]", temp_name);
                 validate_name(addressBook, temp_name);
             }
@@ -32,28 +32,12 @@ void validate_name(AddressBook addressBook[], char temp_name[])
     {
         printf("Name length is less than 3\n");
         correct = 0;
-        printf("Enter the Temporary name: ");
+        printf("Enter the Name: ");
         scanf(" %[^\n]", temp_name);
         validate_name(addressBook, temp_name);
     }
 
-    while (1)
-    {
-        for (i = 0; i < addressBook->contactCount; i++)
-        {
-            if (strcmp(temp_name, addressBook->contacts[i].name) == 0)
-            {
-                printf("Name already exists!\n");
-                printf("Enter the Temporary name: ");
-                scanf(" %[^\n]", temp_name);
-                validate_name(addressBook, temp_name);
-                break;
-            }
-        }
-
-        if (i == addressBook->contactCount)
-            break;
-    }
+    
 }
 
 void validate_phone(AddressBook addressBook[], char temp_phone[])
@@ -72,7 +56,7 @@ void validate_phone(AddressBook addressBook[], char temp_phone[])
             if (strcmp(temp_phone, addressBook->contacts[i].phone) == 0)
             {
                 printf("phone already exists!\n");
-                printf("Enter the Temporary phone: ");
+                printf("Enter the Phone Number: ");
                 scanf(" %s", temp_phone);
                 validate_phone(addressBook, temp_phone);
                 break;
@@ -83,7 +67,7 @@ void validate_phone(AddressBook addressBook[], char temp_phone[])
             break;
     }
 
-    if (temp_phone[0] >= '6' && temp_phone[0] <= '9' && count <= 10)
+    if ((temp_phone[0] >= '6' || temp_phone[0] <= '9') && count ==10)
     {
         for (i = 0; temp_phone[i] != '\0'; i++)
         {
@@ -94,7 +78,7 @@ void validate_phone(AddressBook addressBook[], char temp_phone[])
             else
             {
                 printf("Phone number not in correct format\n");
-                printf("Enter the Temporary number: ");
+                printf("Enter the Phone Number: ");
                 scanf(" %s", temp_phone);
                 validate_phone(addressBook, temp_phone);
             }
@@ -103,7 +87,7 @@ void validate_phone(AddressBook addressBook[], char temp_phone[])
     else
     {
         printf("Phone number not in correct format\n");
-        printf("Enter the Temporary number: ");
+        printf("Enter the Phone Number: ");
         scanf(" %s", temp_phone);
         validate_phone(addressBook, temp_phone);
     }
@@ -126,7 +110,7 @@ void validate_email(AddressBook addressBook[], char temp_email[])
             if (strcmp(temp_email, addressBook->contacts[i].email) == 0)
             {
                 printf("Email already exists!\n");
-                printf("Enter the Temporary email: ");
+                printf("Enter the Email: ");
                 scanf(" %s", temp_email);
                 validate_email(addressBook, temp_email);
                 break;
@@ -158,8 +142,8 @@ void com(AddressBook addressBook[], char temp_email[])
         }
         else
         {
-            printf(".com Not found\n");
-            printf("Enter the Temporary email: ");
+            printf(".com Not in Correct foramt or Not found!!\n");
+            printf("Enter the Email: ");
             scanf(" %s", temp_email);
             return validate_email(addressBook, temp_email);
 
@@ -172,28 +156,26 @@ void com(AddressBook addressBook[], char temp_email[])
 
 void at(AddressBook addressBook[], char temp_email[], int length)
 {
-    int i, j = 0, last = length - 10;
-    char att[200] = "@gmail.com";
+    int i, j = 0, last=0;
+    while(temp_email[last]!='@')
+    {
+        last++;
+    }
 
     // printf("%d\n",length-10);
-    for (i = last; temp_email[i] != '\0'; i++)
-    {
-        if (temp_email[i] == att[j])
-            j++;
-        else
+    if(temp_email[last]=='@' &&temp_email[last+1]=='.' )
         {
-            printf("@gmail.com not in correct format\n");
-            printf("Enter the Temporary temp_email: ");
-            scanf("%s", temp_email);
+            printf("Need a Character in between @ and .\n");
+            printf("Enter the Email: ");
+            scanf(" %s", temp_email);
             return validate_email(addressBook, temp_email);
         }
-    }
     for (i = 0; i < last; i++)
         if (temp_email[i] == '@')
         {
             printf("@ occured more times:\n");
-            printf("Invalid temp_email....\n");
-            printf("Enter the Temporary temp_email: ");
+            printf("Invalid Email....\n");
+            printf("Enter the Email: ");
             scanf(" %s", temp_email);
             return validate_email(addressBook, temp_email);
         }
@@ -208,7 +190,11 @@ void at(AddressBook addressBook[], char temp_email[], int length)
 
 void format(AddressBook addressBook[], char temp_email[], int length)
 {
-    int i, j, check = length - 10, found = 0;
+    int i, j, check=0, found = 0;
+     while(temp_email[check]!='@')
+    {
+        check++;
+    }
 
     for (i = 0; i < check; i++)
     {
@@ -218,8 +204,8 @@ void format(AddressBook addressBook[], char temp_email[], int length)
         }
         else
         {
-            printf("Invalid temp_email....\n");
-            printf("Enter the Temporary temp_email:");
+            printf("Invalid Email....\n");
+            printf("Enter the Email:");
             scanf("%s", temp_email);
             validate_email(addressBook, temp_email);
         }
@@ -228,9 +214,8 @@ void format(AddressBook addressBook[], char temp_email[], int length)
     {
         printf("Gmail Length is too low!!\n");
 
-        printf("Enter the Temporary temp_email:");
+        printf("Enter the Temporary Email:");
         scanf("%s", temp_email);
         validate_email(addressBook, temp_email);
     }
 }
-//

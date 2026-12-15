@@ -6,25 +6,56 @@ void delete(AddressBook addressBook[])
 {
 
     char search[20], name[20], number[11], input_data[50], email[30], value[20], confrim[4], call[4];
-    int i, j, k, temp_index = 0, index, found = 0, input, count = 0;
-    printf("Enter the name or phone_number or Email: ");
-    scanf(" %[^\n]", input_data);
-    int mail = strlen(input_data) - 10;
-    if ((input_data[0] >= 'a' && input_data[0] <= 'z') || (input_data[0] >= 'A' && input_data[0] <= 'Z'))
+    int i, j, k, temp_index = 0, index, found = 0, input, count = 0,find;
+    
+    printf("Which one you want to delete:\n");
+    printf("1.By Name:\n");
+    printf("2.By Phone_Number:\n");
+    printf("3.By Email:\n");
+    printf("4.Back to Main Menu:\n");
+
+    do
+    {
+        if ((scanf("%d", &find)) != 1)
+        {
+            printf("Which one you want to delete:\n");
+            printf("1.By Name:\n");
+            printf("2.By Phone_Number:\n");
+            printf("3.By Email:\n");
+            printf("4.Back to Main Menu:\n");
+            while (getchar() != '\n')
+                ;
+        }
+        else if (find < 1 || find > 4)
+        {
+            printf("Wrong input !!");
+            printf("Which one you want to delete:\n");
+            printf("1.By Name:\n");
+            printf("2.By Phone_Number:\n");
+            printf("3.By Email:\n");
+            printf("4.Back to Main Menu:\n");
+        }
+
+    } while (find < 1 || find > 4);
+    if (find == 1)
     {
         strcpy(value, "name");
-        input = 1;
+        printf("Enter the Name: ");
     }
-    else if (input_data[0] >= '6' && input_data[0] <= '9')
+    else if (find == 2)
     {
         strcpy(value, "phone");
-        input = 2;
+        printf("Enter the Phone: ");
     }
-    else if (strchr(input_data, '@') != NULL)
+    else if (find == 3)
     {
         strcpy(value, "email");
-        input = 3;
+        printf("Enter the Email: ");
     }
+    else
+        return;
+
+    scanf(" %[^\n]", input_data);
 
     int temp_delete[addressBook->contactCount];
     j = 0;
@@ -74,7 +105,7 @@ void delete(AddressBook addressBook[])
     for (i = 0; i < j; i++)
     {
         k = temp_delete[i];
-        printf("%d  %-s  %-s  %-s\n",
+        printf("%d  %-15s %-15s %5s\n",
                i + 1,
                addressBook->contacts[k].name,
                addressBook->contacts[k].phone,
@@ -97,10 +128,10 @@ void delete(AddressBook addressBook[])
 
     index = temp_delete[temp_index - 1];
     input_data[0] = toupper(input_data[0]);
-    printf("Please Enter [Y] to delete: ");
+    printf("Please Enter [Yes] to delete: ");
     scanf("%3s", confrim);
 
-    if (strcmp(confrim, "yes") == 0 || strcmp(confrim, "Yes") == 0)
+    if (strcmp(confrim, "yes") == 0 || strcmp(confrim, "Yes") == 0 || strcmp(confrim, "YES") == 0)
     {
         for (j = index; j < addressBook->contactCount - 1; j++)
         {
@@ -129,16 +160,27 @@ void delete(AddressBook addressBook[])
         saveContactsToFile(addressBook);
 
         // printf("%-22s %-20s %-30s\n", "Name", "Phone", "Email");
-        printf("========================================================\n");
-        for (i = 0; i < addressBook->contactCount; i++)
-            printf("%s %s %s\n", addressBook->contacts[i].name, addressBook->contacts[i].phone, addressBook->contacts[i].email);
+        printf("+----+------------------+---------------+--------------------------+\n");
+        printf("| %-2s | %-16s | %-13s | %-24s |\n",
+               "#", "Name", "Phone", "Email");
+        printf("+----+------------------+---------------+--------------------------+\n");
 
-        printf("========================================================\n");
+        for (int i = 0; i < addressBook->contactCount; i++)
+        {
+            printf("| %-2d | %-16s | %-13s | %-15s\n",
+                   i + 1,
+                   addressBook->contacts[i].name,
+                   addressBook->contacts[i].phone,
+                   addressBook->contacts[i].email);
+            printf("+----+------------------+---------------+--------------------------+\n");
+        }
         printf("Total Contacts:%d\n", addressBook->contactCount);
     }
 
     printf("Do you want to delete more!![yes/No]: ");
-    scanf("%3s", call);
-    if (strcmp(call, "yes") == 0 || strcmp(call, "Yes") == 0)
-        delete(addressBook);
+    scanf(" %3s", call);
+    if (strcmp(call, "yes") == 0 || strcmp(call, "Yes") == 0 || strcmp(call, "YES") == 0)
+        return delete(addressBook);
+    else
+    return;
 }
